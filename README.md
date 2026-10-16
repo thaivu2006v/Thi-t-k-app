@@ -42,7 +42,9 @@ Nguyễn Nhật Tiến
 - Đặt hàng
 - Địa chỉ giao hàng
 - Thanh toán
+- Khuyến mãi voucher
 - Theo dõi đơn hàng
+- Chat/ gọi điện tài xế 
 - Lịch sử đơn hàng
 - Đánh giá
 - Quản lý tài khoản
