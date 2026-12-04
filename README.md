@@ -279,7 +279,7 @@ adb install -r app/build/intermediates/apk/debug/app-debug.apk
 
 ## 11. Thông tin thành viên nhóm
 
-| STT | Họ và tên | MSSV | Vai trò & Nhiệm vụ chính | GitHub cá nhân |
+| STT | Họ và tên | MSSV | Vai trò & Nhiệm vụ chính 
 | :---: | :--- | :--- | :--- | :--- |
 | **1** |Hà Nguyễn Thái Vũ] | [MSSV 051206014028] | *[Phụ trách kiến trúc MVVM, ViewModel, giỏ hàng, thanh toán, mô phỏng giao hàng & luồng tương tác]
 | **2** |Nguyễn Thành Vinh] | [MSSV*040205023121]  |*[Phụ trách giao diện Jetpack Compose, màn hình Trang chủ/Tìm kiếm/Hồ sơ, dữ liệu mẫu & đối chiếu Figma]
