@@ -1,36 +1,114 @@
-🌱 GreenFood — Ứng Dụng Đặt Món Ăn Sạch & Lành MạnhGreenFood là ứng dụng di động Android native được phát triển bằng ngôn ngữ Kotlin và bộ công cụ giao diện hiện đại Jetpack Compose. Ứng dụng hướng tới việc giải quyết nhu cầu ăn uống lành mạnh (Healthy, Clean Eating, Organic) của người dùng bận rộn thông qua việc minh bạch thông tin dinh dưỡng (Calories), tuyển chọn thực đơn chuẩn sạch và cung cấp trải nghiệm theo dõi giao hàng thời gian thực trực quan.📖 Mục Lục1. Bối Cảnh & Mục Tiêu Dự Án2. Tính Năng Nổi Bật3. Chi Tiết Các Màn Hình & Thành Phần UI4. Kiến Trúc & Công Nghệ Sử Dụng5. Cấu Trúc Thư Mục Mã Nguồn6. Luồng Nghiệp Vụ Đặt Hàng & Giao Nhận7. Hướng Dẫn Cài Đặt & Trải Nghiệm8. Thông Tin Nhóm & Quy Trình Làm Việc Git9. Định Hướng Phát Triển Tương Lai1. Bối Cảnh & Mục Tiêu Dự ÁnVấn đề thực tếThiếu minh bạch dinh dưỡng: Trên các nền tảng đặt đồ ăn phổ biến, phần lớn món ăn không hiển thị rõ hàm lượng calories ($kcal$) hay thành phần nguyên liệu, gây khó khăn cho người đang ăn kiêng, tập luyện hoặc kiểm soát cân nặng.Khó tìm kiếm món ăn sạch: Các quán ăn healthy, salad, đồ chiên không dầu thường bị chìm giữa hàng ngàn cửa hàng thức ăn nhanh nhiều dầu mỡ.Thiếu động lực sống xanh: Người dùng chưa nhìn thấy tác động tích cực của việc tiêu dùng xanh đối với môi trường.Giải pháp của GreenFoodMinh bạch hóa thực đơn: Mọi món ăn đều đi kèm thời gian chuẩn bị, chỉ số calories và thẻ phân loại rõ ràng.Hệ sinh thái quán ăn chuẩn sạch: Tập trung 100% vào các cửa hàng đạt tiêu chuẩn nguyên liệu tươi sạch (VietGAP, Organic, No-Oil).Gắn kết người dùng qua GreenPoints: Tích lũy điểm thưởng xanh và quy đổi lượng khí thải $CO_2$ tiết kiệm được sau mỗi đơn hàng hoàn tất.2. Tính Năng Nổi BậtKhám phá & Săn Deal Sập Sàn: Hiển thị các chương trình ưu đãi theo khung giờ (Deal 9K, Deal 15K, Bữa Trưa 39K), banner khuyến mãi tự động cuộn (AutoScrollingRestaurantAds) và danh sách quán ngon đề xuất.Tìm kiếm & Bộ lọc đa chiều: Tìm kiếm theo tên món, nguyên liệu hoặc mức calories; hỗ trợ lọc theo danh mục (Phở, Bún, Cơm Clean...), hashtag (#Bán chạy, #Healthy, #Giảm cân, #Chiên không dầu), khoảng giá và điểm đánh giá (Rating).Tùy chỉnh món ăn linh hoạt: Cho phép chọn kích cỡ (FoodSize), thêm các loại topping đi kèm (FoodTopping) và nhập ghi chú riêng cho bếp.Quản lý Giỏ hàng & Voucher thông minh: Tự động tính toán tạm tính, phí giao hàng, áp dụng mã giảm giá theo điều kiện (VoucherRule) và hỗ trợ gói hội viên tiết kiệm (UnlimitedSubscriptionDialog).Theo dõi giao hàng thời gian thực (Live Delivery Simulation):10 giây vàng chỉnh sửa đơn (OrderEditCountdownDialog): Cho phép người dùng kiểm tra và thay đổi nhanh đơn hàng ngay sau khi bấm đặt.Mô phỏng tiến trình tự động (simulateAutoLiveDeliveryProgress): Cập nhật liên tục trạng thái từ Đang chuẩn bị món $\rightarrow$ Tài xế đang lấy hàng $\rightarrow$ Đang giao đến bạn $\rightarrow$ Giao hàng thành công.Tương tác trực tiếp với tài xế: Hỗ trợ nhắn tin nhanh (DriverChatDialog) và gọi điện thoại giả lập ngay trong ứng dụng (InAppCallDialog).Trợ lý AI tư vấn 24/7 (AiSupportChatDialog): Tích hợp chatbot AI hỗ trợ gợi ý thực đơn theo nhu cầu dinh dưỡng và giải đáp thắc mắc về đơn hàng.Hồ sơ cá nhân & Tích điểm sống xanh: Theo dõi hạng thành viên (Thành viên Bạc), số đơn đã đặt, lượng $CO_2$ tiết kiệm ($kg$), điểm GreenPoints và kho voucher cá nhân.3. Chi Tiết Các Màn Hình & Thành Phần UINhóm Thành PhầnTên File / ClassChức Năng ChínhXác thực & Khởi tạoAuthScreen.kt, LocationSetupScreen.ktĐăng nhập/đăng ký tài khoản và thiết lập địa chỉ giao hàng ban đầu.Điều hướng chínhMainScreen.ktThanh điều hướng dưới cùng (Bottom Navigation) kết nối 5 tab chính.Trang chủHomeScreen.kt, RestaurantCard.ktHiển thị địa chỉ, thanh tìm kiếm nhanh, banner deal, quán đề xuất và lưới nhà hàng.Tìm kiếm & LọcSearchScreen.kt, FilterBottomSheet.ktTìm kiếm món ăn theo calories, lọc theo danh mục, hashtag, giá và rating.Chi tiết Quán & MónRestaurantDetailBottomSheet.kt, FoodDetailBottomSheet.ktXem thực đơn của quán, tùy chọn kích cỡ, topping và thêm món vào giỏ.Giỏ hàng & Thanh toánCartScreen.kt, CheckoutBottomSheet.kt, VoucherPickerBottomSheet.ktQuản lý số lượng món, chọn phương thức thanh toán (MoMo, ZaloPay, COD) và áp mã giảm giá.Đơn hàng & Theo dõiOrdersScreen.kt, OrderDetailDialog.kt, DriverChatDialog.kt, InAppCallDialog.ktTheo dõi đơn đang giao, xem lịch sử đơn, chat/gọi tài xế và đánh giá đơn hàng.Tài khoản & Tiện íchProfileScreen.kt, AiSupportChatDialog.kt, HelpCenterDialog.kt, AppSettingsDialog.ktQuản lý thông tin cá nhân, sổ địa chỉ, phương thức thanh toán, CSKH và trợ lý AI.4. Kiến Trúc & Công Nghệ Sử DụngỨng dụng được xây dựng tuân thủ kiến trúc MVVM (Model - View - ViewModel) kết hợp nguyên lý Unidirectional Data Flow (Luồng dữ liệu một chiều) của Jetpack Compose:┌─────────────────────────────────────────────────────────────┐
-│                   UI LAYER (Jetpack Compose)                │
-│   Screens (Home, Search, Cart, Orders, Profile) & Dialogs   │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ Quan sát State / Gửi Events
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│                STATE & LOGIC LAYER (ViewModel)              │
-│       GreenFoodViewModel • GreenFoodUiState • Coroutines    │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ Truy xuất & Cập nhật dữ liệu
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    DATA LAYER (Repository)                  │
-│      Models (FoodItem, Order, CartItem...) & MockData       │
-└─────────────────────────────────────────────────────────────┘
-Ngôn ngữ lập trình: KotlinUI Framework: Jetpack Compose (Material Design 3)Quản lý trạng thái: StateFlow & Compose StateXử lý bất đồng bộ: Kotlin Coroutines (phục vụ đếm ngược chỉnh sửa đơn và mô phỏng lộ trình tài xế)Công cụ Build: Gradle 9.6.0, Android Studio5. Cấu Trúc Thư Mục Mã NguồnGreenFood-Android-App/
-├── app/
-│   └── src/
-│       └── main/
-│           ├── java/com/example/greenfood/
-│           │   ├── data/
-│           │   │   ├── model/              # Các mô hình dữ liệu: FoodItem, Order, CartItem, DriverInfo, FoodSize, FoodTopping...
-│           │   │   └── repository/         # MockData.kt: Dữ liệu mẫu 662+ món ăn, nhà hàng, khuyến mãi
-│           │   ├── ui/
-│           │   │   ├── components/         # 18+ thành phần UI tái sử dụng, BottomSheet & Dialog tương tác
-│           │   │   ├── screens/            # 9 màn hình chính của ứng dụng
-│           │   │   ├── theme/              # Color.kt, Theme.kt, Type.kt (Bảng màu xanh lá & cam đặc trưng)
-│           │   │   └── viewmodel/          # GreenFoodViewModel.kt, GreenFoodUiState, VoucherRule, UserAccount
-│           │   └── MainActivity.kt         # Activity khởi chạy ứng dụng và thiết lập Compose Theme
-│           └── res/                        # Tài nguyên hình ảnh, icon, strings và cấu hình XML
-├── gradle/                                 # Cấu hình Gradle Wrapper
-├── build.gradle.kts                        # Cấu hình build cấp dự án
-└── README.md                               # Tài liệu hướng dẫn dự án
-6. Luồng Nghiệp Vụ Đặt Hàng & Giao NhậnChọn món & Tùy chỉnh: Người dùng tìm món trên HomeScreen hoặc SearchScreen, mở FoodDetailBottomSheet để chọn size/topping và thêm vào giỏ.Kiểm tra & Thanh toán: Tại CartScreen, hệ thống kiểm tra điều kiện áp dụng mã khuyến mãi thông qua VoucherRule và tính tổng thanh toán.Xác nhận & Đếm ngược 10s: Sau khi đặt hàng, OrderEditCountdownDialog hiển thị trong 10 giây để người dùng có thể hủy hoặc chỉnh sửa nhanh nếu nhầm lẫn.Phân bổ tài xế & Giao hàng tự động: DriverGenerator tạo thông tin tài xế ngẫu nhiên, sau đó hàm simulateAutoLiveDeliveryProgress() tự động cập nhật trạng thái đơn hàng theo thời gian thực.Hoàn tất & Tích điểm: Khi đơn giao thành công (OrderDeliveredDialog), người dùng đánh giá dịch vụ và nhận điểm thưởng GreenPoints cùng chỉ số $CO_2$ tiết kiệm.7. Hướng Dẫn Cài Đặt & Trải NghiệmCách 1: Cài đặt trực tiếp bằng file APK (Nhanh nhất)Tải file app-debug.apk từ mục Releases của repository (hoặc quét mã QR trên slide báo cáo).Mở file APK trên điện thoại Android (yêu cầu Android 8.0 / API 26 trở lên).Cho phép cài đặt ứng dụng từ nguồn không xác định (nếu được hỏi) và mở GreenFood để trải nghiệm.Cách 2: Build từ mã nguồn bằng Android StudioClone repository về máy:git clone https://github.com/[ten-nhom]/GreenFood-Android-App.git
-Mở dự án: Khởi động Android Studio $\rightarrow$ chọn File > Open $\rightarrow$ trỏ đến thư mục GreenFood-Android-App.Đồng bộ Gradle: Đợi Gradle tự động tải các dependencies và hoàn tất quá trình Sync.Chạy ứng dụng: Kết nối thiết bị Android thật (đã bật USB Debugging) hoặc khởi động máy ảo (Emulator), sau đó nhấn Run (Shift + F10).8. Thông Tin Nhóm & Quy Trình Làm Việc GitThành viên thực hiệnVai tròHọ và TênMSSVGitHub Cá NhânPhân Công Nhiệm VụNhóm trưởng[Tên Thành Viên 1][MSSV 1][@username1](https://github.com/username1)Thiết kế kiến trúc MVVM, xây dựng GreenFoodViewModel, xử lý giỏ hàng, thanh toán, mô phỏng giao hàng realtime & AI Chat.Thành viên[Tên Thành Viên 2][MSSV 2][@username2](https://github.com/username2)Thiết kế UI/UX trên Figma (30+ màn hình), phát triển giao diện HomeScreen, SearchScreen, ProfileScreen & kiểm thử APK.Quy ước nhánh (Git Workflow)main: Nhánh chứa mã nguồn ổn định, đã kiểm thử và sẵn sàng đóng gói APK.develop: Nhánh tích hợp các tính năng mới từ các thành viên.feature/*: Các nhánh phát triển tính năng riêng lẻ (ví dụ: feature/cart-checkout, feature/live-tracking).9. Định Hướng Phát Triển Tương LaiKết nối Backend & Database thực tế: Tích hợp Firebase Authentication, Cloud Firestore và REST API để đồng bộ dữ liệu người dùng và đơn hàng đa thiết bị.Tích hợp bản đồ GPS thực tế: Sử dụng Google Maps SDK để hiển thị vị trí di chuyển thực tế của tài xế trên bản đồ.Thanh toán trực tuyến thực tế: Kết nối cổng thanh toán sandbox của MoMo, ZaloPay và VietQR.Cá nhân hóa thực đơn bằng AI: Nâng cấp AiSupportChatDialog kết nối trực tiếp với Gemini API để gợi ý lộ trình ăn uống theo chỉ số BMI của từng người dùng.
+<div align="center">
+
+# 🌱 GREENFOOD
+
+**Ứng dụng đặt đồ ăn, thức uống trực tuyến & tiêu dùng xanh (Healthy, Kcal, GreenPoints)**
+
+[![Android](https://img.shields.io/badge/Android-Jetpack%20Compose-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/compose)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Architecture](https://img.shields.io/badge/Architecture-MVVM-00796B?style=for-the-badge)](https://developer.android.com/topic/architecture)
+[![Gradle](https://img.shields.io/badge/Build-Gradle%209.6.0-02303A?style=for-the-badge&logo=gradle&logoColor=white)](https://gradle.org/)
+[![Status](https://img.shields.io/badge/Status-Coursework%20Demo-2E7D32?style=for-the-badge)](#)
+
+</div>
+
+---
+
+## 📋 Mục lục
+
+- [Chạy nhanh](#-chạy-nhanh)
+- [Giới thiệu](#-giới-thiệu)
+- [Vấn đề & mục tiêu](#-vấn-đề--mục-tiêu)
+- [Tính năng chính](#-tính-năng-chính)
+- [Công nghệ sử dụng](#-công-nghệ-sử-dụng)
+- [Kiến trúc hệ thống](#-kiến-trúc-hệ-thống)
+- [Cài đặt chi tiết](#-cài-đặt-chi-tiết)
+- [Luồng nghiệp vụ & Demo](#-luồng-nghiệp-vụ--demo)
+- [Thành viên nhóm](#-thành-viên-nhóm)
+- [Giấy phép](#-giấy-phép)
+
+---
+
+## ⚡ Chạy nhanh
+
+Cần **Android Studio** (hỗ trợ Kotlin & Jetpack Compose) và **Android Emulator** hoặc thiết bị Android thật.
+
+| Bước | Việc | Lệnh / Nơi làm |
+| :---: | :--- | :--- |
+| **1** | Lấy mã nguồn | `git clone https://github.com/[ten-nhom]/greenfood.git && cd greenfood` |
+| **2** | Mở dự án | Mở thư mục gốc trong **Android Studio** và chờ **Gradle Sync** hoàn tất |
+| **3** | Khởi chạy thiết bị | Bật **Android Emulator** hoặc kết nối điện thoại Android (bật *USB Debugging*) |
+| **4** | Cài bản build có sẵn (nhanh) | Cài file `app/build/intermediates/apk/debug/app-debug.apk` |
+| **5** | Chạy ứng dụng từ source | Chọn cấu hình `app` → bấm **Run (`Shift + F10`)** |
+
+---
+
+## 📖 Giới thiệu
+
+**GreenFood** là ứng dụng di động Android được phát triển trong khuôn khổ môn **Lập trình thiết bị di động**, hướng tới trải nghiệm đặt đồ ăn và thức uống trực tuyến nhanh chóng, minh bạch thông tin dinh dưỡng (calo, nguyên liệu, tiêu chuẩn sạch) và khuyến khích thói quen tiêu dùng bền vững thông qua tích điểm **GreenPoints** và thống kê **CO2 tiết kiệm**.
+
+---
+
+## 🎯 Vấn đề & mục tiêu
+
+### Vấn đề
+* Khi đặt đồ ăn online, người dùng thường khó nhận biết lượng **calories**, thành phần nguyên liệu hoặc mức độ lành mạnh của món ăn.
+* Các món ăn lành mạnh, ít dầu mỡ hoặc thực phẩm sạch thường bị trộn lẫn trong danh sách đồ ăn nhanh phổ thông, khó lọc theo nhu cầu.
+* Thiếu cơ chế ghi nhận và khuyến khích thói quen ăn uống xanh, giảm phát thải qua từng đơn hàng.
+
+### Mục tiêu
+1. Cung cấp giao diện khám phá quán ăn, deal ưu đãi và tìm kiếm món ăn theo tên, **calories** hoặc nguyên liệu.
+2. Hỗ trợ tùy chỉnh món (size, topping, ghi chú), quản lý giỏ hàng, áp dụng voucher và thanh toán linh hoạt.
+3. Mô phỏng trọn vẹn vòng đời đơn hàng từ lúc đặt, chỉnh sửa nhanh, theo dõi giao hàng trực tiếp, liên hệ tài xế đến đánh giá và tích điểm **GreenPoints**.
+
+---
+
+## ✨ Tính năng chính
+
+* **Trang chủ & Khám phá:** Hiển thị địa chỉ giao hàng, cụm deal giá tốt (`Deal 9K`, `Deal 15K`, `Bữa Trưa 39K`), banner ưu đãi (`DEAL9K`), dải quán đề xuất tự chuyển, bộ lọc nâng cao và danh sách quán ăn.
+* **Tìm kiếm & Lọc thông minh:** Tìm theo món ăn, calories hoặc nguyên liệu; lọc nhanh theo danh mục (*Phở*, *Bún*, *Cơm Clean*...) và hashtag (*#Bán chạy*, *#Healthy*, *#Giảm cân*, *#Chiên không dầu*).
+* **Chi tiết quán & Tùy chỉnh món:** Xem thực đơn quán, chọn kích thước (`FoodSize`), topping (`FoodTopping`) và thêm món vào giỏ.
+* **Giỏ hàng, Voucher & Thanh toán:** Điều chỉnh số lượng món, chọn mã giảm giá (`VoucherPickerBottomSheet`), chọn phương thức thanh toán (*MoMo*, *ZaloPay*, *Tiền mặt COD*) và xác nhận đơn (`CheckoutBottomSheet`).
+* **Theo dõi giao hàng & Hỗ trợ:** Theo dõi trạng thái đơn theo thời gian thực (`simulateAutoLiveDeliveryProgress`), đếm ngược chỉnh sửa đơn, chat/gọi tài xế, đánh giá đơn hoàn thành và trợ lý hỗ trợ (`AiSupportChatDialog`, `HelpCenterDialog`).
+* **Hồ sơ cá nhân & GreenPoints:** Theo dõi số đơn đã đặt, lượng `CO2 Tiết kiệm`, điểm `GreenPoints`, quản lý sổ địa chỉ, phương thức thanh toán, kho voucher và cài đặt ứng dụng.
+
+---
+
+## 🛠️ Công nghệ sử dụng
+
+| Thành phần | Công nghệ / Thư viện |
+| :--- | :--- |
+| **Nền tảng & Ngôn ngữ** | Android, Kotlin |
+| **Giao diện (UI)** | Jetpack Compose, Material Design (`ui.theme`, `ui.screens`, `ui.components`) |
+| **Quản lý trạng thái & Kiến trúc** | MVVM (`GreenFoodViewModel`, `GreenFoodUiState`) |
+| **Mô hình & Dữ liệu mẫu** | Kotlin Data Classes / Models (`FoodItem`, `Order`, `CartItem`, `DriverInfo`...) & `MockData` |
+| **Hệ thống build & Công cụ** | Gradle `9.6.0`, Android Studio, Git / GitHub |
+
+---
+
+## 🏗️ Kiến trúc hệ thống
+
+Ứng dụng tổ chức theo kiến trúc **MVVM** kết hợp **Jetpack Compose** cho tầng giao diện phản ứng theo luồng trạng thái (`GreenFoodUiState`):
+
+```mermaid
+flowchart LR
+    subgraph UI["UI Layer (Jetpack Compose)"]
+        Screens["Screens\nHome, Search, Cart, Orders, Profile"]
+        Components["Components & Sheets\nFoodDetail, Checkout, Voucher, DriverChat"]
+    end
+
+    subgraph VM["ViewModel & State Layer"]
+        ViewModel["GreenFoodViewModel\n& GreenFoodUiState"]
+        DeliverySim["Live Delivery Simulator\nsimulateAutoLiveDeliveryProgress"]
+    end
+
+    subgraph DATA["Data & Domain Layer"]
+        Models["Domain Models\nFoodItem, CartItem, Order, VoucherRule"]
+        Mock["MockData & Presets\nSizePresets, ToppingPresets, DriverGenerator"]
+    end
+
+    Screens <--> ViewModel
+    Components <--> ViewModel
+    ViewModel --> DeliverySim
+    ViewModel <--> Models
+    Models --- Mock
