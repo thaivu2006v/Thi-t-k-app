@@ -281,8 +281,8 @@ adb install -r app/build/intermediates/apk/debug/app-debug.apk
 
 | STT | Họ và tên | MSSV | Vai trò & Nhiệm vụ chính | GitHub cá nhân |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | *[Họ và tên thành viên 1]* | *[MSSV 1]* | *[Phụ trách kiến trúc MVVM, ViewModel, giỏ hàng, thanh toán, mô phỏng giao hàng & luồng tương tác]* | `https://github.com/[username-1]` |
-| **2** | *[Họ và tên thành viên 2]* | *[MSSV 2]* | *[Phụ trách giao diện Jetpack Compose, màn hình Trang chủ/Tìm kiếm/Hồ sơ, dữ liệu mẫu & đối chiếu Figma]* | `https://github.com/[username-2]` |
+| **1** |Hà Nguyễn Thái Vũ]* | *[MSSV 051206014028]* | *[Phụ trách kiến trúc MVVM, ViewModel, giỏ hàng, thanh toán, mô phỏng giao hàng & luồng tương tác]
+| **2** |Nguyễn Thành Vinh]* | *[MSSV*040205023121 |  *[Phụ trách giao diện Jetpack Compose, màn hình Trang chủ/Tìm kiếm/Hồ sơ, dữ liệu mẫu & đối chiếu Figma]
 
 ---
 
